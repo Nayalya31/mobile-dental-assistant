@@ -1,0 +1,490 @@
+{
+  "config": {
+    "whisper": "models/ggml-small.bin",
+    "llm": null
+  },
+  "text": {
+    "records": 20,
+    "attempted": 20,
+    "correct": {
+      "tooth": 20,
+      "surface": 20,
+      "state": 20
+    },
+    "accuracy": 1.0,
+    "ollama_drafts": 0
+  },
+  "audio": {
+    "records": 0,
+    "attempted": 0,
+    "correct": {
+      "tooth": 0,
+      "surface": 0,
+      "state": 0
+    },
+    "accuracy": null,
+    "ollama_drafts": 0
+  },
+  "samples": [
+    {
+      "id": 1,
+      "reference": "Зуб одиннадцать, скол.",
+      "expected": [
+        "11",
+        "",
+        "скол"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "11",
+          "surface": "",
+          "state": "скол"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 2,
+      "reference": "Шестнадцать, жевательная, подозрение на пульпит.",
+      "expected": [
+        "16",
+        "жевательная",
+        "подозрение на пульпит"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "16",
+          "surface": "жевательная",
+          "state": "подозрение на пульпит"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 3,
+      "reference": "Двенадцать, вестибулярная, пломба.",
+      "expected": [
+        "12",
+        "вестибулярная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "12",
+          "surface": "вестибулярная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 4,
+      "reference": "Пятнадцать, дистальная, кариес.",
+      "expected": [
+        "15",
+        "дистальная",
+        "кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "15",
+          "surface": "дистальная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 5,
+      "reference": "Зуб восемнадцать отсутствует.",
+      "expected": [
+        "18",
+        "",
+        "отсутствует"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "18",
+          "surface": "",
+          "state": "отсутствует"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 6,
+      "reference": "Двадцать один, нёбная, пломба.",
+      "expected": [
+        "21",
+        "нёбная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "21",
+          "surface": "нёбная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 7,
+      "reference": "Двадцать четыре, медиальная, кариес.",
+      "expected": [
+        "24",
+        "медиальная",
+        "кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "24",
+          "surface": "медиальная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 8,
+      "reference": "Двадцать пять, жевательная, старая пломба.",
+      "expected": [
+        "25",
+        "жевательная",
+        "старая пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "25",
+          "surface": "жевательная",
+          "state": "старая пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 9,
+      "reference": "Двадцать шесть, подозрение на кариес.",
+      "expected": [
+        "26",
+        "",
+        "подозрение на кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "26",
+          "surface": "",
+          "state": "подозрение на кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 10,
+      "reference": "Двадцать восемь, коронка.",
+      "expected": [
+        "28",
+        "",
+        "коронка"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "28",
+          "surface": "",
+          "state": "коронка"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 11,
+      "reference": "Тридцать один, язычная, скол эмали.",
+      "expected": [
+        "31",
+        "язычная",
+        "скол эмали"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "31",
+          "surface": "язычная",
+          "state": "скол эмали"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 12,
+      "reference": "Тридцать два, контактная, пломба.",
+      "expected": [
+        "32",
+        "контактная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "32",
+          "surface": "контактная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 13,
+      "reference": "Тридцать четыре, щечная, кариес.",
+      "expected": [
+        "34",
+        "щечная",
+        "кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "34",
+          "surface": "щечная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 14,
+      "reference": "Тридцать шесть, окклюзионная, пломбированный зуб.",
+      "expected": [
+        "36",
+        "окклюзионная",
+        "пломбированный зуб"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "36",
+          "surface": "окклюзионная",
+          "state": "пломбированный зуб"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 15,
+      "reference": "Тридцать восемь отсутствует.",
+      "expected": [
+        "38",
+        "",
+        "отсутствует"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "38",
+          "surface": "",
+          "state": "отсутствует"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 16,
+      "reference": "Сорок один, режущий край, скол.",
+      "expected": [
+        "41",
+        "режущий край",
+        "скол"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "41",
+          "surface": "режущий край",
+          "state": "скол"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 17,
+      "reference": "Сорок три, губная, пломба.",
+      "expected": [
+        "43",
+        "губная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "43",
+          "surface": "губная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 18,
+      "reference": "Сорок пять, дистальная, подозрение на кариес.",
+      "expected": [
+        "45",
+        "дистальная",
+        "подозрение на кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "45",
+          "surface": "дистальная",
+          "state": "подозрение на кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 19,
+      "reference": "Сорок шесть, жевательная.",
+      "expected": [
+        "46",
+        "жевательная",
+        ""
+      ],
+      "text": {
+        "fields": {
+          "tooth": "46",
+          "surface": "жевательная",
+          "state": ""
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    },
+    {
+      "id": 20,
+      "reference": "Сорок семь, кариес не обнаружен.",
+      "expected": [
+        "47",
+        "",
+        "кариес не обнаружен"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "47",
+          "surface": "",
+          "state": "кариес не обнаружен"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "rules",
+        "issues": []
+      }
+    }
+  ]
+}

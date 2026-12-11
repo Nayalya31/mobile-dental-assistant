@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<p class="eyebrow">Кабинет врача</p><div class="headline"><div><h1>Картотека</h1><p class="lead">Карточки пациентов и история осмотров</p></div>
+<button class="primary" data-modal="new-patient">＋ Новая карта</button></div>
+<section class="panel directory"><form action="/" class="search"><label for="q">Поиск по картотеке</label><div class="line"><input id="q" name="q" placeholder="Фамилия, имя или номер карты" type="search" value="{{ q }}"><button>Найти</button>{% if q %}<a href="/" class="btn">Сбросить</a>{% endif %}</div></form>
+<div class="list-head"><span>Пациент</span><span>Последний осмотр</span></div>
+{% for p in patients %}<a class="patient-row" href="/patients/{{p.id}}"><div class="profile"><span class="avatar">{{p.name[:1]}}</span><div><strong>{{p.name}}</strong><small>Карта {{p.number}}</small></div></div><span class="secondary">{{ p.latest.split('-')|reverse|join('.') if p.latest else 'Осмотров пока нет' }}</span></a>
+{% else %}<div class="empty">{{ 'Карты по этому запросу не найдены.' if q else 'Картотека пока пуста. Создайте первую карту пациента.' }}</div>{% endfor %}</section>
+<dialog id="new-patient"><div class="headline"><h2>Новая карта</h2><button data-close aria-label="Закрыть">×</button></div>
+<form data-post="/api/patients"><label>ФИО пациента<input name="name" maxlength="150" autocomplete="off" required></label>
+<label>Номер бумажной карты<input name="number" maxlength="40" required></label><button class="primary">Создать карту</button><p class="error" role="alert"></p></form></dialog>
+{% endblock %}

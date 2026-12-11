@@ -1,0 +1,27 @@
+{% macro chart(arches, marked, editable=false) %}
+<div class="chart">
+  {% for arch in arches %}
+  <div class="arch-label">{{ 'Верхняя челюсть' if loop.first else 'Нижняя челюсть' }}</div>
+  <div class="arch">
+    {% for n in arch %}
+    <button type="button" data-tooth="{{n}}" aria-label="Зуб {{n}}"
+      {% if n|string in marked %}class="marked" aria-haspopup="dialog"
+      {% elif not editable %}disabled{% endif %}>{{n}}</button>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro history_dialog(patient_id, sections, editable=false) %}
+<dialog id="tooth-history" class="tooth-history" aria-labelledby="tooth-title"
+        data-patient="{{patient_id}}" data-sections="{{sections|tojson|forceescape}}">
+  <div class="headline compact">
+    <h2 id="tooth-title"></h2>
+    <button type="button" data-close aria-label="Закрыть">×</button>
+  </div>
+  {% if editable %}<button type="button" id="add-history-row">Добавить запись по этому зубу</button>{% endif %}
+  <p class="secondary" role="status" id="tooth-status"></p>
+  <div id="tooth-visits"></div>
+</dialog>
+{% endmacro %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% block title %}Осмотр · {{visit.name}}{% endblock %}
+{% from "tooth_chart.html" import chart, history_dialog %}
+{% block scripts %}<script defer src="/static/tooth-history.js"></script><script defer src="/static/visit.js"></script><script defer src="/static/audio.js"></script>{% if editable %}<script defer src="/static/diagnosis.js"></script>{% endif %}{% endblock %}
+{% block content %}
+<div id="visit" data-id="{{visit.id}}" data-day="{{visit.day}}" data-spellings="{{spellings|tojson|forceescape}}" data-revision="{{visit.revision}}" data-editable="{{1 if editable else 0}}" data-tooth-order="{{tooth_order|default(arches[0] + (arches[1]|reverse|list))|tojson|forceescape}}">
+<a class="crumb" href="/patients/{{visit.patient_id}}">Карта {{visit.number}} · {{visit.name}}</a>
+<div class="headline"><div><p class="eyebrow">Осмотр № {{visit.id}}</p><h1>{{visit.day.split('-')|reverse|join('.')}}</h1></div>
+<div class="actions"><button type="button" data-modal="glossary-dialog" aria-haspopup="dialog">Справочник сокращений</button>
+{% if editable %}<span class="tag draft">Черновик</span>{% else %}<a class="btn primary" href="/visits/{{visit.id}}/print">Печатная форма</a>{% endif %}</div></div>
+<div class="workspace"><div>
+<section class="panel"><div class="headline compact"><h2>Зубная формула</h2><span class="tag">FDI</span></div>
+{{ chart(arches, [], editable) }}
+{% if editable %}<label>Нумерация при диктовке<select id="quadrant"><option value="">Полные номера FDI · например, 17 или 23</option><optgroup label="Номера 1–8 по квадрантам"><option value="1">1 · Верхний справа</option><option value="2">2 · Верхний слева</option><option value="3">3 · Нижний слева</option><option value="4">4 · Нижний справа</option></optgroup></select></label>
+<p class="secondary">При диктовке от 1 до 8 выбирайте квадранты по часовой стрелке, начиная справа сверху со стороны пациента.</p>
+<label>Текст диктовки<textarea id="transcript" maxlength="2500" rows="2" placeholder="Например, зуб 16, жевательная поверхность, кариес"></textarea></label>
+<div class="actions"><button data-mic="transcript">Записать формулу</button><button class="tint" id="extract">Разобрать текст</button></div>
+<p id="extract-result" class="secondary" role="status"></p>{% endif %}
+<div class="headline compact"><h3>Записи по зубам</h3>{% if editable %}<button type="button" class="quiet small" id="clear-rows" hidden>Удалить все строки формулы</button>{% endif %}</div><div id="rows">
+{% for row in rows %}<div class="stored" data-row="{{row|tojson|forceescape}}"></div>{% endfor %}</div>
+{% if editable %}<button id="add-tooth" class="quiet">＋ Добавить строку вручную</button>{% endif %}
+</section>
+<section class="panel"><h2>Запись осмотра</h2>{% for key,label in sections.items() %}{% if editable or notes.get(key) %}<div class="note"><label for="{{key}}">{{label}}</label>
+{% if editable %}<textarea id="{{key}}" data-note="{{key}}" rows="2" maxlength="16000">{{notes.get(key,'')}}</textarea>
+{% if key == 'diagnosis' %}<div id="diagnosis-hint" class="note" role="status" hidden>
+<p>«<span id="diagnosis-heard"></span>» — заменить на <strong>«II класс по Блэку»</strong>?</p>
+<div class="actions"><button type="button" class="tint small" id="diagnosis-accept">Применить</button>
+<button type="button" class="quiet small" id="diagnosis-keep">Оставить как есть</button></div>
+</div>{% endif %}
+<button class="small quiet" data-mic="{{key}}">Диктовать · {{label|lower}}</button>{% else %}<p class="prose">{{notes[key]}}</p>{% endif %}</div>{% endif %}{% endfor %}</section>
+</div><aside><section class="panel"><h2>Снимки</h2><div id="images">
+{% for image in images %}<div class="saved-image">
+<a class="photo" data-image-tooth="{{image.tooth}}" data-image-id="{{image.id}}" href="/visits/{{visit.id}}/images/{{image.id}}" target="_blank" rel="noopener"><img alt="Снимок {{loop.index}}" src="/visits/{{visit.id}}/images/{{image.id}}"><small>{{'Зуб '+image.tooth if image.tooth else 'Снимок визита'}}</small></a>
+{% if not editable %}<button type="button" class="quiet small danger" data-delete-image="{{image.id}}" aria-label="Удалить снимок № {{loop.index}}">Удалить снимок</button>{% endif %}
+</div>{% endfor %}</div>
+{% if editable %}<p class="secondary">JPEG или PNG, до 10 МиБ.</p><div class="actions"><label class="btn file">Выбрать файл<input type="file" id="choose" accept="image/jpeg,image/png"></label><label class="btn file">Снять плёнку<input type="file" id="camera" accept="image/jpeg,image/png" capture="environment"></label></div>
+<div id="preview" hidden><img id="preview-img" alt="Предпросмотр целого снимка"><label>Привязка к зубу<select id="image-tooth"><option value="">К визиту целиком</option>{% for arch in arches %}{% for n in arch %}<option>{{n}}</option>{% endfor %}{% endfor %}</select></label>
+<div class="actions"><button class="tint" id="upload">Сохранить снимок</button><button id="cancel-image">Отменить</button></div></div>{% else %}<p id="no-images" class="secondary" {% if images %}hidden{% endif %}>Вложений нет.</p>{% endif %}</section>
+<section class="panel review"><p class="eyebrow">Статус записи</p><h2>{{'Проверка осмотра' if editable else 'Осмотр подтверждён'}}</h2>
+{% if editable %}<p>Сверьте номера зубов, оговорки и разделы осмотра перед печатью.</p><button class="primary" id="confirm">Подтвердить осмотр</button><button id="save">Сохранить черновик</button><small id="save-status" role="status"></small>{% else %}<p>Запись доступна в истории карты.</p>{% endif %}</section></aside></div></div>
+{% if editable %}<div id="recorder" class="recorder" hidden role="status"><strong id="rec-status"></strong><span id="rec-target"></span><button id="stop-record">Закончить запись</button><button id="cancel-record">Отменить</button></div>
+<div id="last-recording" hidden><audio id="playback" controls aria-label="Последняя диктовка"></audio><button type="button" class="quiet small" id="remove-recording">Удалить аудиозапись</button></div>{% endif %}
+<dialog id="glossary-dialog" class="glossary-dialog" aria-labelledby="glossary-title">
+{% include "glossary.html" %}
+<form method="dialog"><button>Закрыть</button></form>
+</dialog>
+{{ history_dialog(visit.patient_id, sections, editable) }}
+{% endblock %}

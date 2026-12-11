@@ -1,0 +1,6 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Осмотр {{visit.day}} · карта {{visit.number}}</title><link rel="stylesheet" href="/static/cabinet.css"><script defer src="/static/common.js"></script></head><body class="paper"><div class="actions no-print"><a class="btn" href="/visits/{{visit.id}}">Вернуться к осмотру</a><button class="primary" id="print">Печать</button></div>
+<article><p class="eyebrow">Карта {{visit.number}} · Подтверждённый визит</p><h1>Стоматологический осмотр</h1><p>{{visit.name}} · {{visit.day.split('-')|reverse|join('.')}}</p>
+<h2>Зубная формула</h2>{% for arch in arches %}<div class="print-arch">{% for n in arch %}<div><b>{{n}}</b>{% for r in rows if r.tooth == n|string %}<small>{{legend.get(r.state.casefold(), '•') if r.state else '•'}}</small>{% endfor %}</div>{% endfor %}</div>{% endfor %}
+{% for r in rows %}<p class="print-row"><strong>{{r.tooth}}</strong> {{r.surface}}{% if r.surface and r.state %} · {% endif %}{{legend.get(r.state.casefold(),r.state)}}{% if r.state.casefold() in legend %} ({{r.state}}){% endif %}</p>{% endfor %}
+{% for k,title in sections.items() %}{% if notes.get(k) %}<h2>{{title}}</h2><p class="prose">{{notes[k]}}</p>{% endif %}{% endfor %}
+</article></body></html>

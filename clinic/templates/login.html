@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Вход{% endblock %}{% block content %}
+<div class="login-layout"><div class="login-intro"><div class="motif" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p class="eyebrow">Кабинет стоматолога</p><h1>Рабочая карта<br>пациента</h1><p class="lead">Осмотры, зубная формула и снимки в локальном кабинете врача.</p></div>
+<section class="panel login-form"><h2>Вход для врача</h2><form method="post" action="/login"{% if not native_login %} data-post="/api/login"{% endif %}>
+<label>Имя пользователя<input name="login" value="doctor" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>Пароль<input id="login-password" type="password" name="password" required autocomplete="current-password" autofocus></label>
+<label class="password-visibility"><input id="show-password" type="checkbox" aria-controls="login-password" autocomplete="off">Показать пароль</label>
+<button class="primary">Войти в кабинет</button><p class="error" role="alert">{{ error }}</p></form></section></div>
+{% endblock %}

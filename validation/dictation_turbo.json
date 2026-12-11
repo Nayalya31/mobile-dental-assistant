@@ -1,0 +1,878 @@
+{
+  "config": {
+    "whisper": "models/ggml-large-v3-turbo-q5_0.bin",
+    "llm": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  "text": {
+    "records": 20,
+    "attempted": 20,
+    "correct": {
+      "tooth": 20,
+      "surface": 20,
+      "state": 20
+    },
+    "accuracy": 1.0,
+    "ollama_drafts": 20
+  },
+  "audio": {
+    "records": 20,
+    "attempted": 20,
+    "correct": {
+      "tooth": 20,
+      "surface": 17,
+      "state": 18
+    },
+    "accuracy": 0.9167,
+    "ollama_drafts": 20
+  },
+  "samples": [
+    {
+      "id": 1,
+      "reference": "Зуб одиннадцать, скол.",
+      "expected": [
+        "11",
+        "",
+        "скол"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "11",
+          "surface": "",
+          "state": "скол"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 1.846,
+      "heard": "Зуб 11, скол.",
+      "audio": {
+        "fields": {
+          "tooth": "11",
+          "surface": "",
+          "state": "скол"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 2.0,
+      "elapsed_s": 3.006
+    },
+    {
+      "id": 2,
+      "reference": "Шестнадцать, жевательная, подозрение на пульпит.",
+      "expected": [
+        "16",
+        "жевательная",
+        "подозрение на пульпит"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "16",
+          "surface": "жевательная",
+          "state": "подозрение на пульпит"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 3.617,
+      "heard": "16. Жевательное, подозрение на пульпит.",
+      "audio": {
+        "fields": {
+          "tooth": "16",
+          "surface": "",
+          "state": "Жевательное, подозрение на пульпит"
+        },
+        "correct": [
+          true,
+          false,
+          false
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.506,
+      "elapsed_s": 2.673
+    },
+    {
+      "id": 3,
+      "reference": "Двенадцать, вестибулярная, пломба.",
+      "expected": [
+        "12",
+        "вестибулярная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "12",
+          "surface": "вестибулярная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 3.036,
+      "heard": "12. Вестибулярная пломба.",
+      "audio": {
+        "fields": {
+          "tooth": "12",
+          "surface": "Вестибулярная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.354,
+      "elapsed_s": 2.169
+    },
+    {
+      "id": 4,
+      "reference": "Пятнадцать, дистальная, кариес.",
+      "expected": [
+        "15",
+        "дистальная",
+        "кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "15",
+          "surface": "дистальная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.627,
+      "heard": "15. Дистальная кариес.",
+      "audio": {
+        "fields": {
+          "tooth": "15",
+          "surface": "Дистальная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.22,
+      "elapsed_s": 2.266
+    },
+    {
+      "id": 5,
+      "reference": "Зуб восемнадцать отсутствует.",
+      "expected": [
+        "18",
+        "",
+        "отсутствует"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "18",
+          "surface": "",
+          "state": "отсутствует"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.008,
+      "heard": "Зуб 18 отсутствует.",
+      "audio": {
+        "fields": {
+          "tooth": "18",
+          "surface": "",
+          "state": "отсутствует"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.313,
+      "elapsed_s": 2.268
+    },
+    {
+      "id": 6,
+      "reference": "Двадцать один, нёбная, пломба.",
+      "expected": [
+        "21",
+        "нёбная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "21",
+          "surface": "нёбная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.792,
+      "heard": "21. Небная пломба.",
+      "audio": {
+        "fields": {
+          "tooth": "21",
+          "surface": "Небная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.234,
+      "elapsed_s": 2.275
+    },
+    {
+      "id": 7,
+      "reference": "Двадцать четыре, медиальная, кариес.",
+      "expected": [
+        "24",
+        "медиальная",
+        "кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "24",
+          "surface": "медиальная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 3.013,
+      "heard": "24. Медиальная кариес.",
+      "audio": {
+        "fields": {
+          "tooth": "24",
+          "surface": "Медиальная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.282,
+      "elapsed_s": 2.305
+    },
+    {
+      "id": 8,
+      "reference": "Двадцать пять, жевательная, старая пломба.",
+      "expected": [
+        "25",
+        "жевательная",
+        "старая пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "25",
+          "surface": "жевательная",
+          "state": "старая пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 3.57,
+      "heard": "25. Жевательная, старая пломба.",
+      "audio": {
+        "fields": {
+          "tooth": "25",
+          "surface": "Жевательная",
+          "state": "старая пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.234,
+      "elapsed_s": 2.452
+    },
+    {
+      "id": 9,
+      "reference": "Двадцать шесть, подозрение на кариес.",
+      "expected": [
+        "26",
+        "",
+        "подозрение на кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "26",
+          "surface": "",
+          "state": "подозрение на кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.781,
+      "heard": "26. Подозрение на кариес.",
+      "audio": {
+        "fields": {
+          "tooth": "26",
+          "surface": "",
+          "state": "Подозрение на кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.298,
+      "elapsed_s": 2.141
+    },
+    {
+      "id": 10,
+      "reference": "Двадцать восемь, коронка.",
+      "expected": [
+        "28",
+        "",
+        "коронка"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "28",
+          "surface": "",
+          "state": "коронка"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.061,
+      "heard": "28. Коронка.",
+      "audio": {
+        "fields": {
+          "tooth": "28",
+          "surface": "",
+          "state": "Коронка"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.234,
+      "elapsed_s": 2.144
+    },
+    {
+      "id": 11,
+      "reference": "Тридцать один, язычная, скол эмали.",
+      "expected": [
+        "31",
+        "язычная",
+        "скол эмали"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "31",
+          "surface": "язычная",
+          "state": "скол эмали"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 3.144,
+      "heard": "31, язычная, скол эмали.",
+      "audio": {
+        "fields": {
+          "tooth": "31",
+          "surface": "язычная",
+          "state": "скол эмали"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.239,
+      "elapsed_s": 2.41
+    },
+    {
+      "id": 12,
+      "reference": "Тридцать два, контактная, пломба.",
+      "expected": [
+        "32",
+        "контактная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "32",
+          "surface": "контактная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.807,
+      "heard": "32. Контактная пломба.",
+      "audio": {
+        "fields": {
+          "tooth": "32",
+          "surface": "Контактная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.294,
+      "elapsed_s": 2.406
+    },
+    {
+      "id": 13,
+      "reference": "Тридцать четыре, щечная, кариес.",
+      "expected": [
+        "34",
+        "щечная",
+        "кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "34",
+          "surface": "щечная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.656,
+      "heard": "34, щечная, кариес.",
+      "audio": {
+        "fields": {
+          "tooth": "34",
+          "surface": "щечная",
+          "state": "кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.263,
+      "elapsed_s": 2.136
+    },
+    {
+      "id": 14,
+      "reference": "Тридцать шесть, окклюзионная, пломбированный зуб.",
+      "expected": [
+        "36",
+        "окклюзионная",
+        "пломбированный зуб"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "36",
+          "surface": "окклюзионная",
+          "state": "пломбированный зуб"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 3.678,
+      "heard": "36. Отклюзионная, пломбированный зуб.",
+      "audio": {
+        "fields": {
+          "tooth": "36",
+          "surface": "",
+          "state": "Отклюзионная, пломбированный зуб"
+        },
+        "correct": [
+          true,
+          false,
+          false
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.365,
+      "elapsed_s": 2.745
+    },
+    {
+      "id": 15,
+      "reference": "Тридцать восемь отсутствует.",
+      "expected": [
+        "38",
+        "",
+        "отсутствует"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "38",
+          "surface": "",
+          "state": "отсутствует"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 1.751,
+      "heard": "38 отсутствует.",
+      "audio": {
+        "fields": {
+          "tooth": "38",
+          "surface": "",
+          "state": "отсутствует"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.554,
+      "elapsed_s": 2.559
+    },
+    {
+      "id": 16,
+      "reference": "Сорок один, режущий край, скол.",
+      "expected": [
+        "41",
+        "режущий край",
+        "скол"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "41",
+          "surface": "режущий край",
+          "state": "скол"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.781,
+      "heard": "41. Режущий край, скол.",
+      "audio": {
+        "fields": {
+          "tooth": "41",
+          "surface": "Режущий край",
+          "state": "скол"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.237,
+      "elapsed_s": 2.355
+    },
+    {
+      "id": 17,
+      "reference": "Сорок три, губная, пломба.",
+      "expected": [
+        "43",
+        "губная",
+        "пломба"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "43",
+          "surface": "губная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.491,
+      "heard": "43. Губная пломба.",
+      "audio": {
+        "fields": {
+          "tooth": "43",
+          "surface": "Губная",
+          "state": "пломба"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.26,
+      "elapsed_s": 2.289
+    },
+    {
+      "id": 18,
+      "reference": "Сорок пять, дистальная, подозрение на кариес.",
+      "expected": [
+        "45",
+        "дистальная",
+        "подозрение на кариес"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "45",
+          "surface": "дистальная",
+          "state": "подозрение на кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 3.606,
+      "heard": "45. Дистальная, подозрение на кариес.",
+      "audio": {
+        "fields": {
+          "tooth": "45",
+          "surface": "Дистальная",
+          "state": "подозрение на кариес"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.261,
+      "elapsed_s": 2.527
+    },
+    {
+      "id": 19,
+      "reference": "Сорок шесть, жевательная.",
+      "expected": [
+        "46",
+        "жевательная",
+        ""
+      ],
+      "text": {
+        "fields": {
+          "tooth": "46",
+          "surface": "жевательная",
+          "state": ""
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.062,
+      "heard": "46. Жевательное.",
+      "audio": {
+        "fields": {
+          "tooth": "46",
+          "surface": "",
+          "state": ""
+        },
+        "correct": [
+          true,
+          false,
+          true
+        ],
+        "mode": "ollama",
+        "issues": [
+          "Проверьте фрагмент и внесите формулировку вручную."
+        ]
+      },
+      "stt_s": 1.219,
+      "elapsed_s": 2.017
+    },
+    {
+      "id": 20,
+      "reference": "Сорок семь, кариес не обнаружен.",
+      "expected": [
+        "47",
+        "",
+        "кариес не обнаружен"
+      ],
+      "text": {
+        "fields": {
+          "tooth": "47",
+          "surface": "",
+          "state": "кариес не обнаружен"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "audio_attempted": true,
+      "duration": 2.375,
+      "heard": "47, кариес не обнаружен.",
+      "audio": {
+        "fields": {
+          "tooth": "47",
+          "surface": "",
+          "state": "кариес не обнаружен"
+        },
+        "correct": [
+          true,
+          true,
+          true
+        ],
+        "mode": "ollama",
+        "issues": []
+      },
+      "stt_s": 1.255,
+      "elapsed_s": 2.164
+    }
+  ],
+  "timing": {
+    "n": 20,
+    "median": 2.297,
+    "max": 3.006,
+    "under_30s": 20
+  }
+}

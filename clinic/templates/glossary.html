@@ -1,0 +1,15 @@
+<section id="glossary" aria-labelledby="glossary-title">
+<h2 id="glossary-title">Справочник сокращений</h2>
+<label>Поиск по названию или значению
+<input id="glossary-search" type="search" placeholder="Например, ашфил или цемент"></label>
+<dl class="term-list">
+{% for term in terms %}
+<div data-aliases="{{ term.aliases|join(' ') }}">
+<dt>{{ term.name }} <span>— {{ term.meaning }}</span></dt>
+<dd>{{ term.explanation }}
+{% if term.source %}<a href="{{term.source}}" target="_blank" rel="noopener noreferrer" aria-label="Источник для {{term.name}}">Источник</a>{% endif %}</dd>
+</div>
+{% endfor %}
+</dl>
+<p id="glossary-empty" role="status" hidden>Термин не найден. Попробуйте другое написание.</p>
+</section>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Картотека{% endblock %} · Дентальная практика</title>
+<link rel="stylesheet" href="/static/cabinet.css"><script defer src="/static/common.js"></script>{% block scripts %}{% endblock %}</head>
+<body>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="/"><span class="mark" aria-hidden="true">✚</span><span>Дентальная практика</span></a>
+{% if request.url.path != '/login' %}<nav aria-label="Разделы"><a href="/" {% if request.url.path != '/help' %}aria-current="page"{% endif %}>Картотека</a><a href="/help" {% if request.url.path == '/help' %}aria-current="page"{% endif %}>Справка</a></nav>
+<button class="quiet logout" id="logout">Выйти</button>{% endif %}</div></header>
+<main>{% block content %}{% endblock %}</main>
+<div class="notice" id="notice" role="status" hidden></div>
+</body></html>

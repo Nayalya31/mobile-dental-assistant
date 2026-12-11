@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% from "tooth_chart.html" import chart, history_dialog %}
+{% block title %}Карта {{patient.number}}{% endblock %}
+{% block scripts %}<script defer src="/static/tooth-history.js"></script>{% endblock %}
+{% block content %}
+<a class="crumb" href="/">Картотека</a><p class="eyebrow">Карта {{patient.number}}</p>
+<div class="headline"><h1>{{patient.name}}</h1><button class="primary" data-modal="new-visit">＋ Начать осмотр</button></div>
+<section class="panel" id="patient-chart"><h2>Зубная формула</h2>
+<p class="secondary">{{ 'Нажмите на выделенный зуб, чтобы посмотреть записи и снимки.' if marked else 'Здесь будут выделены зубы, для которых в осмотре сохранена запись или снимок.' }}</p>
+{{ chart(arches, marked) }}</section>
+{{ history_dialog(patient.id, sections) }}
+{% for status,title in [('draft','Черновики'),('confirmed','История визитов')] %}
+{% set selected=visits|selectattr('status','equalto',status)|list %}
+{% if selected or status=='confirmed' %}<section class="panel"><h2>{{title}}</h2>
+{% for v in selected %}
+{% if status=='draft' %}<div class="patient-row draft-row">{% endif %}
+<a class="{{ 'draft-link' if status=='draft' else 'patient-row' }}" href="/visits/{{v.id}}"><div><strong>{{v.day.split('-')|reverse|join('.')}}</strong><small>Осмотр № {{v.id}}</small></div>
+<span class="tag {{status}}">{{'Продолжить осмотр' if status=='draft' else 'Подтверждён'}}</span></a>
+{% if status=='draft' %}<button type="button" class="quiet small danger" data-delete-draft="{{v.id}}" data-revision="{{v.revision}}" aria-label="Удалить черновик осмотра № {{v.id}}">Удалить черновик</button></div>{% endif %}
+{% else %}<p class="secondary">Здесь появятся подтверждённые осмотры пациента.</p>{% endfor %}</section>{% endif %}{% endfor %}
+<dialog id="new-visit"><div class="headline"><h2>Новый осмотр</h2><button data-close aria-label="Закрыть">×</button></div>
+<form data-post="/api/patients/{{patient.id}}/visits"><label>Дата осмотра<input type="date" name="day" value="{{today}}" required></label><button class="primary">Открыть черновик</button><p class="error" role="alert"></p></form></dialog>
+{% endblock %}

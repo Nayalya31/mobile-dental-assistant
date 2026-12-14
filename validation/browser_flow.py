@@ -154,19 +154,24 @@ def run(base, password, folder, snapshots=None):
             expect(states).to_have_value("подозрение на пульпит")
             diagnosis = page.get_by_label("Диагноз", exact=True)
             hint = page.locator("#diagnosis-hint")
-            for control in ("третий класс по Блэку", "третий класс паблессов", "второй класс", "II класс по Блэку"):
+            for control in (
+                "третий класс по Блэку", "третий класс паблессов", "третий класс паблэка",
+                "второй класс", "II класс по Блэку",
+            ):
                 diagnosis.fill(control)
                 expect(hint).to_be_hidden()
             diagnosis.fill("Второй класс Поблеса.")
             expect(hint).to_be_visible()
             page.locator("#diagnosis-keep").click()
             expect(diagnosis).to_have_value("Второй класс Поблеса.")
-            for choice in ("keep", "accept"):
+            for ending, choice in (("паблессов", "keep"), ("паблессов", "accept"),
+                                   ("паблэка", "keep"), ("паблэка", "accept")):
                 diagnosis.fill("")
-                original = "Зуб 16, под вопросом: второй класс паблессов."
+                phrase = f"второй класс {ending}"
+                original = f"Зуб 16, под вопросом: {phrase}."
                 diagnosis.fill(original)
                 expect(hint).to_be_visible()
-                expect(page.locator("#diagnosis-heard")).to_have_text("второй класс паблессов")
+                expect(page.locator("#diagnosis-heard")).to_have_text(phrase)
                 expect(diagnosis).to_have_value(original)
                 page.locator(f"#diagnosis-{choice}").click()
                 expected = original if choice == "keep" else "Зуб 16, под вопросом: II класс по Блэку."
@@ -189,12 +194,55 @@ def run(base, password, folder, snapshots=None):
             page.locator("#diagnosis-accept").click()
             expect(diagnosis).to_have_value("Зуб 16, под вопросом: II класс по Блэку.")
             expect(hint).to_be_hidden()
+
+            for control in (
+                "ноль три", "ИРОПЗ", "ИРОПЗ = 0,3", "ИРОПЗ 0,35", "ИРОПЗ 0,3–0,5",
+                "ИРОПЗ = -0,3", "ИРОПЗ ноль три пять", "ИРОПЗ ноль три сотых",
+                "ИРОПЗ ноль целых четыре десятых",
+            ):
+                diagnosis.fill(control)
+                expect(hint).to_be_hidden()
+            for phrase in ("ЕРАПС-03", "ИРОПС-03", "ИРОПС-0,3", "ИРОПЗ 0.3"):
+                diagnosis.fill(f"Зуб 16, {phrase}.")
+                expect(hint).to_be_visible()
+                expect(page.locator("#diagnosis-heard")).to_have_text(phrase)
+                expect(page.locator("#diagnosis-suggested")).to_have_text("ИРОПЗ = 0,3")
+                page.locator("#diagnosis-keep").click()
+                expect(diagnosis).to_have_value(f"Зуб 16, {phrase}.")
+            diagnosis.fill("Зуб 16: ЕРОПС ноль три; второй класс паблеса; ИРОПС ноль три.")
+            page.locator("#diagnosis-keep").click()
+            expect(page.locator("#diagnosis-suggested")).to_have_text("II класс по Блэку")
+            page.locator("#diagnosis-accept").click()
+            expect(page.locator("#diagnosis-heard")).to_have_text("ИРОПС ноль три")
+            page.locator("#diagnosis-accept").click()
+            expect(hint).to_be_hidden()
+            expect(diagnosis).to_have_value("Зуб 16: ЕРОПС ноль три; II класс по Блэку; ИРОПЗ = 0,3.")
+
+            diagnosis_start = "Зуб 16, под вопросом: II класс по Блэку."
+            for phrase, action in (
+                ("ЕРОПС ноль три", "keep"), ("ЕРОПС ноль три", "accept"),
+                ("ИРОПС ноль три", "accept"), ("ИРОПЗ ноль целых три десятых", "accept"),
+            ):
+                diagnosis.fill(diagnosis_start)
+                page.unroute("**/transcribe")
+                page.route("**/transcribe", lambda route: route.fulfill(json={"text": phrase + "."}))
+                page.get_by_role("button", name="Диктовать · диагноз").click()
+                expect(page.locator("#stop-record")).to_be_visible(timeout=10000)
+                page.wait_for_timeout(550)
+                page.locator("#stop-record").click()
+                expect(hint).to_be_visible()
+                expect(diagnosis).to_have_value(f"{diagnosis_start} {phrase}.")
+                expect(page.locator("#diagnosis-suggested")).to_have_text("ИРОПЗ = 0,3")
+                page.locator(f"#diagnosis-{action}").click()
+                expect(hint).to_be_hidden()
+                expected_fragment = phrase if action == "keep" else "ИРОПЗ = 0,3"
+                expect(diagnosis).to_have_value(f"{diagnosis_start} {expected_fragment}.")
             page.get_by_role("button",name="Сохранить черновик").click()
             expect(page.locator("#save-status")).to_have_text("Черновик сохранён")
             # Second independent login, mobile WebKit, authenticated images shared across devices.
             mp=phone.new_page(); mp.on("pageerror",lambda err: logs.append(str(err))); login(mp); mp.goto(visit)
             mp.get_by_role("button", name="Добавить строку вручную").click()
-            expect(mp.get_by_label("Диагноз", exact=True)).to_have_value("Зуб 16, под вопросом: II класс по Блэку.")
+            expect(mp.get_by_label("Диагноз", exact=True)).to_have_value(f"{diagnosis_start} ИРОПЗ = 0,3.")
             mobile_numbers = mp.get_by_label("Зуб FDI", exact=True)
             mobile_numbers.last.press_sequentially("17")
             expect(mobile_numbers.first).to_have_value("17")

@@ -8,7 +8,9 @@
 <div class="actions"><button type="button" data-modal="glossary-dialog" aria-haspopup="dialog">Справочник сокращений</button>
 {% if editable %}<span class="tag draft">Черновик</span>{% else %}<a class="btn primary" href="/visits/{{visit.id}}/print">Печатная форма</a>{% endif %}</div></div>
 <div class="workspace"><div>
-<section class="panel"><div class="headline compact"><h2>Зубная формула</h2><span class="tag">FDI</span></div>
+<section class="panel"><div class="headline compact"><h2>Зубная формула</h2><div class="actions">
+<button type="button" class="quiet small" data-modal="surfaces-dialog" aria-haspopup="dialog">Справочник по поверхностям</button>
+<span class="tag">FDI</span></div></div>
 {{ chart(arches, [], editable) }}
 {% if editable %}<label>Нумерация при диктовке<select id="quadrant"><option value="">Полные номера FDI · например, 17 или 23</option><optgroup label="Номера 1–8 по квадрантам"><option value="1">1 · Верхний справа</option><option value="2">2 · Верхний слева</option><option value="3">3 · Нижний слева</option><option value="4">4 · Нижний справа</option></optgroup></select></label>
 <p class="secondary">При диктовке от 1 до 8 выбирайте квадранты по часовой стрелке, начиная справа сверху со стороны пациента.</p>
@@ -22,7 +24,7 @@
 <section class="panel"><h2>Запись осмотра</h2>{% for key,label in sections.items() %}{% if editable or notes.get(key) %}<div class="note"><label for="{{key}}">{{label}}</label>
 {% if editable %}<textarea id="{{key}}" data-note="{{key}}" rows="2" maxlength="16000">{{notes.get(key,'')}}</textarea>
 {% if key == 'diagnosis' %}<div id="diagnosis-hint" class="note" role="status" hidden>
-<p>«<span id="diagnosis-heard"></span>» — заменить на <strong>«II класс по Блэку»</strong>?</p>
+<p>«<span id="diagnosis-heard"></span>» — заменить на <strong>«<span id="diagnosis-suggested"></span>»</strong>?</p>
 <div class="actions"><button type="button" class="tint small" id="diagnosis-accept">Применить</button>
 <button type="button" class="quiet small" id="diagnosis-keep">Оставить как есть</button></div>
 </div>{% endif %}
@@ -41,6 +43,10 @@
 <div id="last-recording" hidden><audio id="playback" controls aria-label="Последняя диктовка"></audio><button type="button" class="quiet small" id="remove-recording">Удалить аудиозапись</button></div>{% endif %}
 <dialog id="glossary-dialog" class="glossary-dialog" aria-labelledby="glossary-title">
 {% include "glossary.html" %}
+<form method="dialog"><button>Закрыть</button></form>
+</dialog>
+<dialog id="surfaces-dialog" class="surfaces-dialog" aria-labelledby="surfaces-title">
+{% with in_surfaces_dialog=true %}{% include "surfaces.html" %}{% endwith %}
 <form method="dialog"><button>Закрыть</button></form>
 </dialog>
 {{ history_dialog(visit.patient_id, sections, editable) }}

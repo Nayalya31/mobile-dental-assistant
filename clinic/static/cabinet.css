@@ -22,8 +22,19 @@ audio{display:block;max-width:100%;margin:.45rem 0}input,textarea{min-width:0}.f
 .term-list dt span {font-weight:500}
 .term-list dd {margin:.3rem 0 0}
 .term-list dd a {display:inline-block;font-size:.86rem}
-.glossary-dialog {width:min(650px,95vw);max-height:85vh;overflow:auto}
+.glossary-dialog,.surfaces-dialog {width:min(650px,95vw);max-height:85vh;overflow:auto}
+.surfaces-dialog {margin:auto;max-height:85dvh}
+.surfaces-dialog[open] {display:flex;flex-direction:column;overflow:hidden}
+.surfaces-dialog #surfaces {overflow:auto;padding-right:.25rem}
+.surfaces-dialog #surfaces-title:focus {outline:none}
+.surfaces-dialog form {padding-top:.6rem}
 .glossary-dialog form {position:sticky;bottom:0;background:white;padding:.5rem 0 0}
+.surface-table {width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:1rem}
+.surface-table th,.surface-table td {padding:.45rem .4rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.surface-table thead {background:var(--light)}
+.surface-table th:first-child {width:3.25rem;white-space:nowrap}
+.surface-table tbody th {color:var(--teal)}
+#surfaces ul {padding-inline-start:1.25rem}
 .danger{color:#8e302a}
 .draft-row,.draft-link{flex-wrap:wrap}
 .draft-link{display:flex;flex:1 1 16rem;align-items:center;justify-content:space-between;gap:.65rem;color:var(--ink)}

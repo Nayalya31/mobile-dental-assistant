@@ -127,11 +127,11 @@ def test_model_cannot_drop_qualifier_or_invent_surface(monkeypatch):
     assert (row["tooth"], row["surface"], row["state"]) == ("16", "", "подозрение на пульпит")
 
 
-def make_wav(rate=16000):
+def make_wav(rate=16000, frames=80):
     file = io.BytesIO()
     with wave.open(file, "wb") as w:
         w.setparams((1, 2, rate, 0, "NONE", ""))
-        w.writeframes(b"\x10\x00" * 80)
+        w.writeframes(b"\x10\x00" * frames)
     return file.getvalue()
 
 
@@ -145,6 +145,14 @@ def test_no_speech_model(monkeypatch, tmp_path):
     monkeypatch.setenv("WHISPER_MODEL", str(tmp_path / "absent.bin"))
     with pytest.raises(local_ai.ModelUnavailable):
         dictation.transcribe(make_wav())
+
+
+def test_sixty_second_audio_limit(monkeypatch, tmp_path):
+    monkeypatch.setenv("WHISPER_MODEL", str(tmp_path / "absent.bin"))
+    with pytest.raises(local_ai.ModelUnavailable, match="Весовой файл"):
+        dictation.transcribe(make_wav(frames=16000 * 60))
+    with pytest.raises(ValueError, match="до 60 секунд"):
+        dictation.transcribe(make_wav(frames=16000 * 60 + 1))
 
 
 def test_silent_recording():

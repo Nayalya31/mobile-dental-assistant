@@ -1,5 +1,6 @@
 "use strict";
 if (editable) {
+  const sampleRate = 16000, maxSeconds = 60;
   let stream, recorder, timer, current, playURL;
   const recording = $("last-recording"), playback = $("playback");
   $("remove-recording").onclick = () => {
@@ -19,15 +20,16 @@ if (editable) {
     $("recorder").hidden=true;
   }
   async function pcmWav(blob) {
-    const decoder=new OfflineAudioContext(1,1,16000);
+    const decoder=new OfflineAudioContext(1,1,sampleRate);
     const decoded=await decoder.decodeAudioData(await blob.arrayBuffer());
-    const count=decoded.length, channels=decoded.numberOfChannels;
+    // The stop timer and the recorder can deliver a final chunk past the WAV limit.
+    const count=Math.min(decoded.length, sampleRate * maxSeconds), channels=decoded.numberOfChannels;
     if (!count) throw new Error("Запись пуста. Повторите диктовку.");
     const buffer=new ArrayBuffer(44+2*count), view=new DataView(buffer);
     function word(pos,value){for(let i=0;i<value.length;i++) view.setUint8(pos+i,value.charCodeAt(i));}
     word(0,"RIFF");view.setUint32(4,36+count*2,true);word(8,"WAVE");word(12,"fmt ");
     view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
-    view.setUint32(24,16000,true);view.setUint32(28,32000,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
+    view.setUint32(24,sampleRate,true);view.setUint32(28,2*sampleRate,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
     word(36,"data");view.setUint32(40,count*2,true);
     const tracks=Array.from({length:channels},(_,i)=>decoded.getChannelData(i));
     for(let i=0;i<count;i++){
@@ -94,7 +96,8 @@ if (editable) {
         recognized(session,new Blob(chunks,{type:active.mimeType}));
       };
       active.start();$("stop-record").hidden=false;$("rec-status").textContent="Идёт запись";
-      timer=setTimeout(()=>finish(),30000);
+      const seconds = session.field.id === "comment" ? 30 : maxSeconds;
+      timer=setTimeout(()=>finish(),seconds*1000);
     } catch(err) {
       if(current!==session) return;
       release();notify(err.name==="Error" ? err.message : "Нет доступа к микрофону. Разрешите запись в браузере или продолжите с клавиатуры.");
